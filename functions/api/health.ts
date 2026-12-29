@@ -1,4 +1,5 @@
-/// <reference types="@cloudflare/workers-types" />
-import { json } from "../../server/http";
+import { json } from "../../server/http"
 
-export const onRequestGet: PagesFunction = async () => json({ ok: true });
+export async function onRequestGet(): Promise<Response> {
+  return json({ ok: true })
+}

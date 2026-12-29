@@ -10,6 +10,7 @@ const config: QuartzConfig = {
   configuration: {
     pageTitle: "学习区 Wiki",
     pageTitleSuffix: "",
+    analytics: null,
     enableSPA: true,
     enablePopovers: true,
     locale: "zh-CN",
