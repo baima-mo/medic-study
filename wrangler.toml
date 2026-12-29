@@ -1,0 +1,11 @@
+# 本地开发配置（wiki 互动层后端）。
+# 注意：刻意不含 pages_build_output_dir，避免与 CF Pages dashboard 既有构建设置发生 config-as-code 冲突。
+# Task 9 时以 `wrangler d1 create` 的真实 database_id 替换下方占位值。
+
+name = "medic-study"
+compatibility_date = "2024-09-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "medic-wiki-interactions"
+database_id = "placeholder-local-dev"
