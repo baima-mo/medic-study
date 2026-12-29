@@ -32,6 +32,8 @@ related:
   - 8 第八章 尿的生成和排出（教材精读）
 ---
 # ADH
+> [!info] 同物异名页：与 [[抗利尿激素]] 同指一物，完整内容见彼页。
+
 
 **English:** Antidiuretic Hormone (ADH)
 

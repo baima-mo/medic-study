@@ -31,6 +31,8 @@ related:
   - 8 第八章 尿的生成和排出（教材精读）
 ---
 # GFR
+> [!info] 同物异名页：与 [[肾小球滤过率]] 同指一物，完整内容见彼页。
+
 
 **English:** Glomerular Filtration Rate (GFR)
 

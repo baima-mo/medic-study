@@ -31,6 +31,8 @@ related:
   - 11 第十一章 内分泌（教材精读）
 ---
 # PTH
+> [!info] 同物异名页：与 [[甲状旁腺激素]] 同指一物，完整内容见彼页。
+
 
 **English:** Parathyroid Hormone (PTH)
 

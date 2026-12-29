@@ -32,6 +32,8 @@ related:
   - 10 第十章 神经系统的功能（教材精读）
 ---
 # LTP
+> [!info] 同物异名页：与 [[长时程增强]] 同指一物，完整内容见彼页。
+
 
 **English:** Long-Term Potentiation (LTP)
 

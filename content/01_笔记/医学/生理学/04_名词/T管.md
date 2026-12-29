@@ -31,6 +31,8 @@ related:
   - 2 第二章 细胞的基本功能（教材精读）
 ---
 # T管
+> [!info] 同物异名页：与 [[横管]] 同指一物，完整内容见彼页。
+
 
 **English:** Transverse tubule (T-tubule)
 

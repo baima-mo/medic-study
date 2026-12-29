@@ -29,6 +29,8 @@ related:
   - 10 第十章 神经系统的功能（教材精读）
 ---
 # IPSP
+> [!info] 同物异名页：与 [[抑制性突触后电位]] 同指一物，完整内容见彼页。
+
 
 **English:** Inhibitory Postsynaptic Potential (IPSP)
 
@@ -45,7 +47,7 @@ related:
 ## 鉴别（医学段）
 | 易混概念 | 区别 | 记忆钩 |
 |---|---|---|
-| [[EPSP]] | EPSP 为去极化、靠近阈电位；IPSP 为超极化、远离阈电位。 | EPSP 靠近，IPSP 远离 |
+| [[兴奋性突触后电位|]] | EPSP 为去极化、靠近阈电位；IPSP 为超极化、远离阈电位。 | EPSP 靠近，IPSP 远离 |
 | [[突触前抑制]] | 突触前抑制通过减少递质释放实现，不产生 IPSP。 | 前抑制不产 IPSP |
 
 > [!warning] 易错混点
