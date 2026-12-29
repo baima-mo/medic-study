@@ -14,6 +14,8 @@ interface CommentRow {
   kind: string
   is_pinned: number
   created_at: number
+  likes: number
+  liked: number
   uid: number
   nickname: string
   role: string
@@ -33,17 +35,30 @@ export async function onRequestGet({
   const limRaw = Number.parseInt(url.searchParams.get("limit") ?? "", 10)
   const limit =
     Number.isNaN(limRaw) || limRaw < 1 ? LIST_DEFAULT_LIMIT : Math.min(limRaw, LIST_DEFAULT_LIMIT)
+  const me = await getAuthUser(request, env)
+  const viewerId = me ? me.id : -1
   const { results } = await env.DB.prepare(
     `SELECT c.id, c.parent_id, c.root_id, c.body, c.kind, c.is_pinned, c.created_at,
-            u.id AS uid, u.nickname, u.role
+            u.id AS uid, u.nickname, u.role,
+            (SELECT COUNT(*) FROM likes l
+              WHERE l.target_type = 'comment' AND l.target_key = CAST(c.id AS TEXT)) AS likes,
+            EXISTS(SELECT 1 FROM likes l2
+              WHERE l2.target_type = 'comment' AND l2.target_key = CAST(c.id AS TEXT)
+                AND l2.user_id = ?) AS liked
      FROM comments c JOIN users u ON u.id = c.user_id
      WHERE c.page_path = ? AND c.status = 'open'
      ORDER BY c.is_pinned DESC, c.created_at ASC, c.id ASC
      LIMIT ?`,
   )
-    .bind(path, limit)
+    .bind(viewerId, path, limit)
     .all<CommentRow>()
-  const me = await getAuthUser(request, env)
+  const pageStats = await env.DB.prepare(
+    `SELECT COUNT(*) AS n,
+            COALESCE(SUM(CASE WHEN user_id = ? THEN 1 ELSE 0 END), 0) AS mine
+     FROM likes WHERE target_type = 'page' AND target_key = ?`,
+  )
+    .bind(viewerId, path)
+    .first<{ n: number; mine: number }>()
   const comments = (results ?? []).map((r) => ({
     id: r.id,
     parent_id: r.parent_id,
@@ -52,9 +67,18 @@ export async function onRequestGet({
     kind: r.kind,
     is_pinned: r.is_pinned === 1,
     created_at: r.created_at,
+    likes: r.likes ?? 0,
+    liked_by_me: r.liked === 1,
     user: { id: r.uid, nickname: r.nickname, role: r.role },
   }))
-  return json({ me, page: { likes: 0, liked_by_me: false }, comments })
+  return json({
+    me,
+    page: {
+      likes: pageStats ? pageStats.n : 0,
+      liked_by_me: pageStats ? pageStats.mine > 0 : false,
+    },
+    comments,
+  })
 }
 
 /** POST /api/comments —— 页面评论 / 楼中楼回复（划词评论归 Task 5）。 */
