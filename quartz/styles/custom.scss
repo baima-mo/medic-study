@@ -1,3 +1,177 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+// ── wiki-comments（评论区，Task 4）────────────────────────
+#wiki-comments {
+  margin-top: 2rem;
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1rem;
+  font-size: 0.9rem;
+
+  .wiki-c-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    .wiki-c-title {
+      margin: 0;
+      font-size: 1.05rem;
+
+      .wiki-c-count {
+        margin-left: 0.4rem;
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+    }
+
+    .wiki-c-page-like {
+      cursor: pointer;
+      border: 1px solid var(--lightgray);
+      border-radius: 6px;
+      background: transparent;
+      padding: 0.15rem 0.6rem;
+
+      &.is-liked {
+        color: #d6336c;
+        border-color: #d6336c;
+      }
+    }
+  }
+
+  .wiki-c-user {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.6rem 0;
+
+    input {
+      border: 1px solid var(--lightgray);
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--lightgray);
+      border-radius: 6px;
+      background: transparent;
+      padding: 0.25rem 0.6rem;
+    }
+
+    .wiki-c-msg {
+      color: #c92a2a;
+      font-size: 0.8rem;
+    }
+  }
+
+  .wiki-c-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.6rem 0 1rem;
+
+    .wiki-c-input {
+      width: 100%;
+      min-height: 4.5rem;
+      resize: vertical;
+      border: 1px solid var(--lightgray);
+      border-radius: 6px;
+      padding: 0.5rem;
+      background: var(--light);
+      color: var(--dark);
+      box-sizing: border-box;
+    }
+
+    .wiki-c-submit {
+      align-self: flex-end;
+      cursor: pointer;
+      border: 1px solid var(--secondary);
+      border-radius: 6px;
+      background: var(--secondary);
+      color: var(--light);
+      padding: 0.3rem 0.9rem;
+    }
+
+    .wiki-c-msg {
+      color: #c92a2a;
+      font-size: 0.8rem;
+    }
+  }
+
+  .wiki-c-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .wiki-comment {
+    border: 1px solid var(--lightgray);
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+
+    &.wiki-comment-reply {
+      margin-left: 1.5rem;
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .wiki-c-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+
+      .wiki-c-author {
+        font-weight: 600;
+      }
+
+      .wiki-c-time {
+        font-size: 0.75rem;
+        color: var(--gray);
+      }
+    }
+
+    .wiki-comment-body {
+      margin: 0.3rem 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .wiki-c-ops {
+      display: flex;
+      gap: 0.6rem;
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: var(--gray);
+        padding: 0;
+        font-size: 0.8rem;
+
+        &.is-liked {
+          color: #d6336c;
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #wiki-comments {
+    .wiki-comment.wiki-comment-reply {
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+}
+
+:root[saved-theme="dark"] {
+  #wiki-comments {
+    .wiki-comment.wiki-comment-reply {
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+}
