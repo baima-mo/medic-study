@@ -151,22 +151,29 @@ export function meBody(user: AuthUser): { user: AuthUser } {
   return { user: { id: user.id, nickname: user.nickname, role: user.role } }
 }
 
-/** Cookie → JWT → DB 查人；封禁/失效一律 null。 */
-export async function getAuthUser(request: Request, env: Env): Promise<AuthUser | null> {
+export type AuthState = { kind: "ok"; user: AuthUser } | { kind: "banned" } | { kind: "anon" }
+
+/** Cookie → JWT → DB 查人；区分匿名/封禁，写接口用它报 401 vs 403。 */
+export async function getAuthState(request: Request, env: Env): Promise<AuthState> {
   const cookie = request.headers.get("cookie") ?? ""
   const m = cookie.match(/(?:^|;\s*)session=([^;]+)/)
-  if (!m) return null
+  if (!m) return { kind: "anon" }
   const payload = await verifyJwt(m[1], env.JWT_SECRET)
   if (!payload) {
-    return null
+    return { kind: "anon" }
   }
   const row = await env.DB.prepare("SELECT id, nickname, role, banned FROM users WHERE id = ?")
     .bind(payload.uid)
     .first<{ id: number; nickname: string; role: string; banned: number }>()
-  if (!row || row.banned) {
-    return null
-  }
-  return { id: row.id, nickname: row.nickname, role: row.role }
+  if (!row) return { kind: "anon" }
+  if (row.banned) return { kind: "banned" }
+  return { kind: "ok", user: { id: row.id, nickname: row.nickname, role: row.role } }
+}
+
+/** Cookie → JWT → DB 查人；封禁/失效一律 null。 */
+export async function getAuthUser(request: Request, env: Env): Promise<AuthUser | null> {
+  const st = await getAuthState(request, env)
+  return st.kind === "ok" ? st.user : null
 }
 
 export function makeJwt(user: AuthUser, secret: string): Promise<string> {
