@@ -1,5 +1,5 @@
 import { err, json } from "../../../server/http"
-import { Env, getAuthUser, meBody } from "../../../server/auth"
+import { AuthState, Env, getAuthState, meBody } from "../../../server/auth"
 
 export async function onRequestGet({
   request,
@@ -8,7 +8,8 @@ export async function onRequestGet({
   request: Request
   env: Env
 }): Promise<Response> {
-  const user = await getAuthUser(request, env)
-  if (!user) return err(401, "unauthorized", "未登录")
-  return json(meBody(user))
+  const st: AuthState = await getAuthState(request, env)
+  if (st.kind === "anon") return err(401, "unauthorized", "未登录")
+  if (st.kind === "banned") return err(403, "banned", "该账号已被封禁")
+  return json(meBody(st.user))
 }
