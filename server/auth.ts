@@ -140,11 +140,11 @@ async function verifyJwt(token: string, secret: string): Promise<JwtPayload | nu
 }
 
 export function sessionCookie(token: string): string {
-  return `session=${token}; Path=/; Max-Age=${JWT_TTL_S}; HttpOnly; Secure; SameSite=Lax`
+  return `wiki_session=${token}; Path=/; Max-Age=${JWT_TTL_S}; HttpOnly; Secure; SameSite=Lax`
 }
 
 export function clearSessionCookie(): string {
-  return `session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`
+  return `wiki_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`
 }
 
 export function meBody(user: AuthUser): { user: AuthUser } {
@@ -156,7 +156,7 @@ export type AuthState = { kind: "ok"; user: AuthUser } | { kind: "banned" } | { 
 /** Cookie → JWT → DB 查人；区分匿名/封禁，写接口用它报 401 vs 403。 */
 export async function getAuthState(request: Request, env: Env): Promise<AuthState> {
   const cookie = request.headers.get("cookie") ?? ""
-  const m = cookie.match(/(?:^|;\s*)session=([^;]+)/)
+  const m = cookie.match(/(?:^|;\s*)wiki_session=([^;]+)/)
   if (!m) return { kind: "anon" }
   const payload = await verifyJwt(m[1], env.JWT_SECRET)
   if (!payload) {

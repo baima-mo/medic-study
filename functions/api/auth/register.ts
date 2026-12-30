@@ -1,5 +1,6 @@
 import { err, readJson } from "../../../server/http"
 import { Env, hashPassword, makeJwt, meBody, sessionCookie } from "../../../server/auth"
+import { clientIp, registerRateGuard } from "../../../server/ratelimit"
 
 const NICK_RE = /^[\p{L}\p{N}_-]{2,16}$/u
 const PW_RE = /^\S{8,64}$/
@@ -11,6 +12,9 @@ export async function onRequestPost({
   request: Request
   env: Env
 }): Promise<Response> {
+  if (!(await registerRateGuard(env, clientIp(request)))) {
+    return err(429, "rate_limited", "注册过于频繁，请 15 分钟后再试")
+  }
   const body = await readJson<{ nickname?: string; password?: string }>(request)
   const nick = (body?.nickname ?? "").trim()
   const password = body?.password ?? ""

@@ -31,6 +31,11 @@ export function loginRateGuard(env: Env, ip: string): Promise<boolean> {
   return hitRateLimit(env, `login:${ip}`, 10, 15 * 60 * 1000)
 }
 
+/** 注册限流：每 IP 每 15 分钟 5 次。 */
+export function registerRateGuard(env: Env, ip: string): Promise<boolean> {
+  return hitRateLimit(env, `register:${ip}`, 5, 15 * 60 * 1000)
+}
+
 export function clientIp(request: Request): string {
   return request.headers.get("CF-Connecting-IP") ?? "127.0.0.1"
 }
