@@ -358,13 +358,43 @@ function bindMarkClicks(): void {
   })
 }
 
+async function reportComment(id: number): Promise<void> {
+  const W = wl.__wikiI
+  const r = await W.api("/comments/" + id + "/report", { method: "POST" })
+  if (r.ok) await reload()
+}
+
+async function adminAction(id: number, payload: Record<string, unknown>): Promise<void> {
+  const W = wl.__wikiI
+  const r = await W.api("/admin/comments/" + id, { method: "POST", body: JSON.stringify(payload) })
+  if (r.ok) await reload()
+}
+
+async function banUser(id: number): Promise<void> {
+  const W = wl.__wikiI
+  await W.api("/admin/users/" + id, { method: "POST", body: JSON.stringify({ banned: true }) })
+}
+
 function renderComment(c: any, depth: number): HTMLElement {
-  const box = wEl("div", "wiki-comment" + (depth ? " wiki-comment-reply" : ""))
+  const box = wEl(
+    "div",
+    "wiki-comment" +
+      (depth ? " wiki-comment-reply" : "") +
+      (c.status === "hidden" ? " wiki-comment-hidden" : ""),
+  )
   box.dataset.id = String(c.id)
   const meta = wEl("div", "wiki-c-meta")
   const author = (c.user && c.user.nickname) || "?"
-  const badge = (c.user && c.user.role === "admin" ? " 🎓" : "") + (c.is_pinned ? " 📌" : "")
+  const role = (c.user && c.user.role) || ""
+  const badge =
+    (role === "admin" ? " ⭐" : role === "teacher" ? " 🎓" : "") + (c.is_pinned ? " 📌" : "")
   meta.appendChild(wEl("span", "wiki-c-author", author + badge))
+  if (c.status === "adopted") {
+    meta.appendChild(wEl("span", "wiki-c-status wiki-c-adopted", "已采纳 ✅"))
+  }
+  if (c.status === "hidden") {
+    meta.appendChild(wEl("span", "wiki-c-status wiki-c-hidden-tag", "已隐藏"))
+  }
   meta.appendChild(wEl("time", "wiki-c-time", fmtTime(c.created_at)))
   box.appendChild(meta)
   const bodyEl = wEl("div", "wiki-comment-body", c.body) // XSS：textContent 原样呈现
@@ -390,6 +420,41 @@ function renderComment(c: any, depth: number): HTMLElement {
     }
   })
   ops.appendChild(reply)
+  const W = wl.__wikiI
+  const meNow = W.me
+  if (meNow && (!c.user || c.user.id !== meNow.id)) {
+    const rep = wEl("button", "wiki-c-report", "举报")
+    rep.addEventListener("click", function () {
+      void reportComment(c.id)
+    })
+    ops.appendChild(rep)
+  }
+  if (meNow && meNow.role === "admin") {
+    const pin = wEl("button", "wiki-c-admin", c.is_pinned ? "取消置顶" : "置顶")
+    pin.addEventListener("click", function () {
+      void adminAction(c.id, { is_pinned: !c.is_pinned })
+    })
+    ops.appendChild(pin)
+    const hid = wEl("button", "wiki-c-admin", c.status === "hidden" ? "恢复" : "隐藏")
+    hid.addEventListener("click", function () {
+      void adminAction(c.id, { status: c.status === "hidden" ? "open" : "hidden" })
+    })
+    ops.appendChild(hid)
+    if (c.status !== "adopted") {
+      const adopt = wEl("button", "wiki-c-admin", "标为已采纳")
+      adopt.addEventListener("click", function () {
+        void adminAction(c.id, { status: "adopted" })
+      })
+      ops.appendChild(adopt)
+    }
+    if (c.user && typeof c.user.id === "number") {
+      const ban = wEl("button", "wiki-c-admin", "封禁用户")
+      ban.addEventListener("click", function () {
+        void banUser(c.user.id)
+      })
+      ops.appendChild(ban)
+    }
+  }
   box.appendChild(ops)
   return box
 }

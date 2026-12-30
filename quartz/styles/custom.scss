@@ -279,3 +279,23 @@
   color: var(--gray);
   margin-bottom: 0.4rem;
 }
+
+// wiki-interactions Task 7：治理态展示（仅管理员视角可见 hidden 条目）
+.wiki-comment-hidden {
+  opacity: 0.55;
+}
+.wiki-c-status {
+  font-size: 0.8em;
+  margin-left: 0.4rem;
+}
+.wiki-c-adopted {
+  color: #2e7d32;
+}
+.wiki-c-hidden-tag {
+  color: #c62828;
+}
+#wiki-comments {
+  .wiki-c-admin {
+    color: #8e24aa;
+  }
+}
