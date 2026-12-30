@@ -20,6 +20,8 @@ interface CommentRow {
   para_index: number | null
   occurrence: number | null
   is_pinned: number
+  status: string
+  reports: number
   created_at: number
   likes: number
   liked: number
@@ -44,21 +46,24 @@ export async function onRequestGet({
     Number.isNaN(limRaw) || limRaw < 1 ? LIST_DEFAULT_LIMIT : Math.min(limRaw, LIST_DEFAULT_LIMIT)
   const me = await getAuthUser(request, env)
   const viewerId = me ? me.id : -1
+  const viewerIsAdmin = me !== null && me.role === "admin" ? 1 : 0
   const { results } = await env.DB.prepare(
     `SELECT c.id, c.parent_id, c.root_id, c.body, c.kind, c.is_pinned, c.created_at,
-            c.sel_text, c.sel_prefix, c.sel_suffix, c.para_index, c.occurrence,
+            c.sel_text, c.sel_prefix, c.sel_suffix, c.para_index, c.occurrence, c.status,
             u.id AS uid, u.nickname, u.role,
             (SELECT COUNT(*) FROM likes l
               WHERE l.target_type = 'comment' AND l.target_key = CAST(c.id AS TEXT)) AS likes,
             EXISTS(SELECT 1 FROM likes l2
               WHERE l2.target_type = 'comment' AND l2.target_key = CAST(c.id AS TEXT)
-                AND l2.user_id = ?) AS liked
+                AND l2.user_id = ?) AS liked,
+            (SELECT COUNT(*) FROM likes lr
+              WHERE lr.target_type = 'report' AND lr.target_key = CAST(c.id AS TEXT)) AS reports
      FROM comments c JOIN users u ON u.id = c.user_id
-     WHERE c.page_path = ? AND c.status = 'open'
+     WHERE c.page_path = ? AND (c.status IN ('open', 'adopted') OR ? = 1)
      ORDER BY c.is_pinned DESC, c.created_at ASC, c.id ASC
      LIMIT ?`,
   )
-    .bind(viewerId, path, limit)
+    .bind(viewerId, path, viewerIsAdmin, limit)
     .all<CommentRow>()
   const pageStats = await env.DB.prepare(
     `SELECT COUNT(*) AS n,
@@ -79,9 +84,11 @@ export async function onRequestGet({
     para_index: r.para_index,
     occurrence: r.occurrence,
     is_pinned: r.is_pinned === 1,
+    status: r.status,
     created_at: r.created_at,
     likes: r.likes ?? 0,
     liked_by_me: r.liked === 1,
+    ...(viewerIsAdmin === 1 ? { reports: r.reports ?? 0 } : {}),
     user: { id: r.uid, nickname: r.nickname, role: r.role },
   }))
   return json({
@@ -153,9 +160,9 @@ export async function onRequestPost({
     selSuffix = (sel.suffix ?? "").slice(0, SEL_ANCHOR_MAX) || null
     const rawPara: unknown = sel.paraIndex
     const rawOcc: unknown = sel.occurrence
-    paraIndex = typeof rawPara === "number" && Number.isInteger(rawPara) && rawPara >= 0 ? rawPara : 0
-    occurrence =
-      typeof rawOcc === "number" && Number.isInteger(rawOcc) && rawOcc >= 1 ? rawOcc : 1
+    paraIndex =
+      typeof rawPara === "number" && Number.isInteger(rawPara) && rawPara >= 0 ? rawPara : 0
+    occurrence = typeof rawOcc === "number" && Number.isInteger(rawOcc) && rawOcc >= 1 ? rawOcc : 1
   }
 
   const parentId = body?.parentId ?? null
