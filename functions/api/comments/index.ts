@@ -3,6 +3,8 @@ import { AuthState, Env, getAuthState, getAuthUser } from "../../../server/auth"
 import { hitRateLimit } from "../../../server/ratelimit"
 
 const BODY_MAX = 500
+const SEL_MAX = 200
+const SEL_ANCHOR_MAX = 20
 const COMMENTS_PER_MIN = 6
 const LIST_DEFAULT_LIMIT = 200
 
@@ -12,6 +14,11 @@ interface CommentRow {
   root_id: number | null
   body: string
   kind: string
+  sel_text: string | null
+  sel_prefix: string | null
+  sel_suffix: string | null
+  para_index: number | null
+  occurrence: number | null
   is_pinned: number
   created_at: number
   likes: number
@@ -39,6 +46,7 @@ export async function onRequestGet({
   const viewerId = me ? me.id : -1
   const { results } = await env.DB.prepare(
     `SELECT c.id, c.parent_id, c.root_id, c.body, c.kind, c.is_pinned, c.created_at,
+            c.sel_text, c.sel_prefix, c.sel_suffix, c.para_index, c.occurrence,
             u.id AS uid, u.nickname, u.role,
             (SELECT COUNT(*) FROM likes l
               WHERE l.target_type = 'comment' AND l.target_key = CAST(c.id AS TEXT)) AS likes,
@@ -65,6 +73,11 @@ export async function onRequestGet({
     root_id: r.root_id,
     body: r.body,
     kind: r.kind,
+    sel_text: r.sel_text,
+    sel_prefix: r.sel_prefix,
+    sel_suffix: r.sel_suffix,
+    para_index: r.para_index,
+    occurrence: r.occurrence,
     is_pinned: r.is_pinned === 1,
     created_at: r.created_at,
     likes: r.likes ?? 0,
@@ -103,6 +116,13 @@ export async function onRequestPost({
     parentId?: number
     body?: string
     kind?: string
+    selection?: {
+      text?: string
+      prefix?: string
+      suffix?: string
+      paraIndex?: number
+      occurrence?: number
+    }
   }>(request)
   const pagePath = (body?.path ?? "").trim()
   const text = (body?.body ?? "").trim()
@@ -110,7 +130,30 @@ export async function onRequestPost({
   if (!pagePath) return err(400, "bad_request", "缺少页面路径")
   if (!text) return err(400, "bad_request", "评论内容不能为空")
   if (text.length > BODY_MAX) return err(400, "too_long", `评论最多 ${BODY_MAX} 字`)
-  if (kind !== "page") return err(400, "kind_not_supported", "暂仅支持页面评论")
+  if (kind !== "page" && kind !== "selection") {
+    return err(400, "kind_not_supported", "仅支持页面或划词评论")
+  }
+
+  let selText: string | null = null
+  let selPrefix: string | null = null
+  let selSuffix: string | null = null
+  let paraIndex: number | null = null
+  let occurrence: number | null = null
+  if (kind === "selection") {
+    const sel = body?.selection
+    if (!sel || typeof sel !== "object") {
+      return err(400, "missing_selection", "缺少划词选区")
+    }
+    const sText = (sel.text ?? "").trim()
+    if (!sText) return err(400, "missing_selection", "缺少划词选区")
+    if (sText.length > SEL_MAX) return err(400, "sel_too_long", `选区最多 ${SEL_MAX} 字`)
+    if (body?.parentId != null) return err(400, "bad_request", "划词评论不支持楼中楼")
+    selText = sText
+    selPrefix = (sel.prefix ?? "").slice(0, SEL_ANCHOR_MAX) || null
+    selSuffix = (sel.suffix ?? "").slice(0, SEL_ANCHOR_MAX) || null
+    paraIndex = Number.isInteger(sel.paraIndex) && sel.paraIndex >= 0 ? sel.paraIndex : 0
+    occurrence = Number.isInteger(sel.occurrence) && sel.occurrence >= 1 ? sel.occurrence : 1
+  }
 
   const parentId = body?.parentId ?? null
   let rootId: number | null = null
@@ -128,10 +171,23 @@ export async function onRequestPost({
 
   const createdAt = Date.now()
   const ins = await env.DB.prepare(
-    `INSERT INTO comments (page_path, parent_id, root_id, user_id, body, kind, status, created_at)
-     VALUES (?, ?, ?, ?, ?, 'page', 'open', ?)`,
+    `INSERT INTO comments (page_path, parent_id, root_id, user_id, body, kind, sel_text, sel_prefix, sel_suffix, para_index, occurrence, status, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?)`,
   )
-    .bind(pagePath, parentId, rootId, user.id, text, createdAt)
+    .bind(
+      pagePath,
+      parentId,
+      rootId,
+      user.id,
+      text,
+      kind,
+      selText,
+      selPrefix,
+      selSuffix,
+      paraIndex,
+      occurrence,
+      createdAt,
+    )
     .run()
   const id = ins.meta?.last_row_id ?? 0
   return json(
@@ -141,7 +197,12 @@ export async function onRequestPost({
       parent_id: parentId,
       root_id: rootId,
       body: text,
-      kind: "page",
+      kind,
+      sel_text: selText,
+      sel_prefix: selPrefix,
+      sel_suffix: selSuffix,
+      para_index: paraIndex,
+      occurrence,
       created_at: createdAt,
       user: { id: user.id, nickname: user.nickname, role: user.role },
     },
