@@ -2,6 +2,8 @@
 // 病根：joinScripts 对三个单元分别包 IIFE 再一次 esbuild minify，跨 IIFE 符号处理不稳定，
 // 实测 renderList 函数体被整体丢弃、挂载行右侧被替换为 sel 单元的 showSelButton（bundle 实证）。
 // 三单元合并为单文件单作用域，顶层名已核对无冲突（core:wikiWin / list:wl,wEl,errMsg,fmtTime,renderList,renderComment,toggleCommentLike,togglePageLike,reload / sel:ws,SEL_MAX,ANCHOR,sEl,blockAncestor,nodeOffsetIn,extractAnchor,hidePopups,openBubble,showSelButton）。
+import { locateSelection } from "./wiki-anchor"
+
 // wiki-comments-core: window.__wikiI 状态 + api() + nav 接线（计划 v3 L153/L217）
 // 接口：window.__wikiI = { me, slug, comments, api(path, init) }
 const wikiWin = window as any
@@ -193,25 +195,167 @@ function renderList(): void {
   form.appendChild(fmsg)
   host.appendChild(form)
 
-  // 列表：平铺组树（root 顺序 + 直接子回复缩进）
+  // 锚定重放（Task 6）：kind=selection 评论四级降级定位（spec L228-230）
+  const art = document.querySelector("article")
+  const blocksTexts: string[] = art
+    ? Array.from(art.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, blockquote, pre, td")).map(
+        function (n) {
+          return n.textContent || ""
+        },
+      )
+    : []
+  const tierMap: Record<number, { tier: number; blockIndex: number; start: number; end: number }> =
+    {}
+  comments.forEach(function (c) {
+    if (c.kind === "selection" && c.sel_text && blocksTexts.length) {
+      tierMap[c.id] = locateSelection(blocksTexts, {
+        text: c.sel_text,
+        prefix: c.sel_prefix || "",
+        suffix: c.sel_suffix || "",
+        paraIndex: typeof c.para_index === "number" ? c.para_index : -1,
+        occurrence: c.occurrence || 1,
+      })
+    }
+  })
+
+  // 列表：平铺组树（root 顺序 + 直接子回复缩进）；tier4 划词评论归「原文已变更」分组
   const listEl = wEl("div", "wiki-c-list")
+  const changedEl = wEl("div", "wiki-c-changed")
+  let changedN = 0
   const byParent: Record<number, any[]> = {}
   comments.forEach(function (c) {
     if (c.parent_id != null) {
       ;(byParent[c.parent_id] = byParent[c.parent_id] || []).push(c)
     }
   })
+  const isDead = function (c: any): boolean {
+    return !!(tierMap[c.id] && tierMap[c.id].tier === 4)
+  }
   comments
     .filter(function (c) {
       return c.parent_id == null
     })
     .forEach(function (c) {
+      const kids = byParent[c.id] || []
+      if (isDead(c)) {
+        changedN++
+        changedEl.appendChild(renderComment(c, 0))
+        kids.forEach(function (child) {
+          changedEl.appendChild(renderComment(child, 1))
+        })
+        return
+      }
       listEl.appendChild(renderComment(c, 0))
-      ;(byParent[c.id] || []).forEach(function (child) {
+      kids.forEach(function (child) {
         listEl.appendChild(renderComment(child, 1))
       })
     })
   host.appendChild(listEl)
+  if (changedN) {
+    changedEl.insertBefore(
+      wEl("div", "wiki-c-changed-head", "原文已变更 · " + changedN + " 条（原划词位置已被编辑）"),
+      changedEl.firstChild,
+    )
+    host.appendChild(changedEl)
+  }
+  applySelectionMarks(art, tierMap, comments)
+  bindMarkClicks()
+}
+
+// wiki-anchor 接线：tier1/2/3 高亮回正文（跨节点 surroundContents 失败则放弃该条，评论本体不丢）
+function applySelectionMarks(
+  art: Element | null,
+  tierMap: Record<number, any>,
+  comments: any[],
+): void {
+  if (!art) return
+  art.querySelectorAll("mark.wiki-sel-mark").forEach(function (m) {
+    const p = m.parentNode
+    if (p) {
+      while (m.firstChild) p.insertBefore(m.firstChild, m)
+      p.removeChild(m)
+      p.normalize()
+    }
+  })
+  const blocks = art.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, blockquote, pre, td")
+  comments.forEach(function (c) {
+    const r = tierMap[c.id]
+    if (!r || r.tier === 4) return
+    const el = blocks[r.blockIndex]
+    if (!el || r.start < 0 || r.end <= r.start) return
+    wrapMark(el, r.start, r.end, String(c.id))
+  })
+}
+
+function wrapMark(el: Element, start: number, end: number, cid: string): void {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  let off = 0
+  let sNode: Text | null = null
+  let sOff = 0
+  let eNode: Text | null = null
+  let eOff = 0
+  let n = walker.nextNode() as Text | null
+  while (n) {
+    const len = n.data.length
+    if (!sNode && off + len > start) {
+      sNode = n
+      sOff = start - off
+    }
+    if (off + len >= end) {
+      eNode = n
+      eOff = end - off
+      break
+    }
+    off += len
+    n = walker.nextNode() as Text | null
+  }
+  if (!sNode || !eNode) return
+  try {
+    const range = document.createRange()
+    range.setStart(sNode, sOff)
+    range.setEnd(eNode, eOff)
+    const mark = document.createElement("mark")
+    mark.className = "wiki-sel-mark"
+    mark.dataset.cid = cid
+    mark.title = "查看评论"
+    range.surroundContents(mark)
+  } catch {
+    /* 跨元素边界：放弃高亮，评论本体不丢 */
+  }
+}
+
+// mark 点击 → 滚动到评论 + 闪烁 + 直接展开回复框（spec L228-230「mark 点击→线程气泡+回复」）
+function bindMarkClicks(): void {
+  const W = wl.__wikiI
+  if (W._markBound) return
+  W._markBound = true
+  document.addEventListener("click", function (e) {
+    const t = e.target as HTMLElement | null
+    const m = t && t.closest ? (t.closest(".wiki-sel-mark") as HTMLElement | null) : null
+    if (!m) return
+    const cid = m.dataset.cid
+    if (!cid) return
+    const li = document.querySelector('.wiki-comment[data-id="' + cid + '"]')
+    if (li) {
+      li.scrollIntoView({ behavior: "smooth", block: "center" })
+      li.classList.add("wiki-c-flash")
+      setTimeout(function () {
+        li.classList.remove("wiki-c-flash")
+      }, 1600)
+    }
+    const form = document.querySelector(".wiki-c-form") as HTMLElement | null
+    const ta = document.querySelector(".wiki-c-input") as HTMLTextAreaElement | null
+    if (form && ta) {
+      form.dataset.parentId = cid
+      const src = (((W.commentsData && W.commentsData.comments) || []) as any[]).find(function (
+        x: any,
+      ) {
+        return String(x.id) === cid
+      })
+      ta.placeholder = "回复 @" + ((src && src.user && src.user.nickname) || "")
+      ta.focus()
+    }
+  })
 }
 
 function renderComment(c: any, depth: number): HTMLElement {

@@ -241,3 +241,41 @@
   font-size: 0.75rem;
   color: var(--secondary);
 }
+
+// wiki-interactions Task 6：划词锚定高亮 + 原文已变更分组
+.wiki-sel-mark {
+  background: rgba(255, 214, 0, 0.35);
+  border-bottom: 2px solid #f0a500;
+  cursor: pointer;
+  border-radius: 2px;
+  padding: 0 1px;
+  transition: background 0.15s ease;
+  &:hover {
+    background: rgba(255, 214, 0, 0.6);
+  }
+}
+.wiki-c-flash {
+  animation: wiki-c-flash-kf 1.6s ease;
+  border-radius: 6px;
+}
+@keyframes wiki-c-flash-kf {
+  0%,
+  60% {
+    background: rgba(255, 214, 0, 0.25);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.wiki-c-changed {
+  margin-top: 0.8rem;
+  border: 1px dashed var(--lightgray);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  opacity: 0.92;
+}
+.wiki-c-changed-head {
+  font-size: 0.85em;
+  color: var(--gray);
+  margin-bottom: 0.4rem;
+}
