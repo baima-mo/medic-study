@@ -1,7 +1,7 @@
 import { err, readJson } from "../../../server/http"
 import { Env, hashPassword, makeJwt, meBody, sessionCookie } from "../../../server/auth"
 
-const NICK_RE = /^\S{2,20}$/
+const NICK_RE = /^[\p{L}\p{N}_-]{2,16}$/u
 const PW_RE = /^\S{8,64}$/
 
 export async function onRequestPost({
@@ -15,7 +15,11 @@ export async function onRequestPost({
   const nick = (body?.nickname ?? "").trim()
   const password = body?.password ?? ""
   if (!NICK_RE.test(nick) || !PW_RE.test(password)) {
-    return err(400, "bad_request", "昵称需 2-20 非空白字符；密码需 8-64 非空白字符")
+    return err(
+      400,
+      "bad_request",
+      "昵称需 2-16 位（中英文/数字/下划线/连字符）；密码需 8-64 非空白字符",
+    )
   }
   const exists = await env.DB.prepare("SELECT id FROM users WHERE nickname = ?").bind(nick).first()
   if (exists) return err(409, "nickname_taken", "该昵称已被占用")
