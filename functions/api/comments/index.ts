@@ -151,8 +151,11 @@ export async function onRequestPost({
     selText = sText
     selPrefix = (sel.prefix ?? "").slice(0, SEL_ANCHOR_MAX) || null
     selSuffix = (sel.suffix ?? "").slice(0, SEL_ANCHOR_MAX) || null
-    paraIndex = Number.isInteger(sel.paraIndex) && sel.paraIndex >= 0 ? sel.paraIndex : 0
-    occurrence = Number.isInteger(sel.occurrence) && sel.occurrence >= 1 ? sel.occurrence : 1
+    const rawPara: unknown = sel.paraIndex
+    const rawOcc: unknown = sel.occurrence
+    paraIndex = typeof rawPara === "number" && Number.isInteger(rawPara) && rawPara >= 0 ? rawPara : 0
+    occurrence =
+      typeof rawOcc === "number" && Number.isInteger(rawOcc) && rawOcc >= 1 ? rawOcc : 1
   }
 
   const parentId = body?.parentId ?? null

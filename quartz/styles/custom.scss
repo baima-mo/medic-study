@@ -175,3 +175,69 @@
     }
   }
 }
+
+// ── 划词评论（Task 5）──
+.wiki-sel-btn {
+  position: absolute;
+  z-index: 999;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: var(--light);
+  color: var(--dark);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    border-color: var(--secondary);
+  }
+}
+
+.wiki-sel-pop {
+  position: absolute;
+  z-index: 1000;
+  width: 300px;
+  padding: 10px;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  background: var(--light);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wiki-sel-quote {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--gray);
+  max-height: 5.6em;
+  overflow: auto;
+
+  .wiki-sel-q-text {
+    background: var(--highlight);
+  }
+}
+
+.wiki-sel-input {
+  width: 100%;
+  min-height: 4.5em;
+  resize: vertical;
+  padding: 6px;
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  color: var(--dark);
+  font: inherit;
+}
+
+.wiki-sel-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.wiki-sel-msg {
+  font-size: 0.75rem;
+  color: var(--secondary);
+}

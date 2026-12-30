@@ -1,11 +1,7 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { classNames } from "../util/lang"
 // @ts-ignore
-import coreScript from "./scripts/wiki-comments-core.inline"
-// @ts-ignore
-import listScript from "./scripts/wiki-comments-list.inline"
-// @ts-ignore
-import selScript from "./scripts/wiki-comments-sel.inline"
+import wikiCommentsScript from "./scripts/wiki-comments-all.inline"
 
 export default (() => {
   const WikiComments: QuartzComponent = ({ displayClass, fileData }: QuartzComponentProps) => {
@@ -22,7 +18,7 @@ export default (() => {
     )
   }
 
-  WikiComments.afterDOMLoaded = [coreScript, listScript, selScript].join("\n;\n")
+  WikiComments.afterDOMLoaded = wikiCommentsScript
 
   return WikiComments
 }) satisfies QuartzComponentConstructor
