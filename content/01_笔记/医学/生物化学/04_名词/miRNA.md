@@ -2,12 +2,9 @@
 title: miRNA
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 17 第十七章 RNA的生物合成（教材精读）
 textbook: 生物化学与分子生物学 第9版
 source: 教材 p381；第二章 p49 分类表（miRNA 20~25 nt、3′UTR 结合）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 细胞与分子
   - 生理过程
-status: 完整
-confidence: 0.8
 en: microRNA (miRNA)
 category:
   - 细胞与分子

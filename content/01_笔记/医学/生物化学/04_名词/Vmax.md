@@ -2,12 +2,9 @@
 title: Vmax
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 3 第三章 酶（教材精读）
 textbook: 生物化学与分子生物学 第9版
 source: 教材 p71–72；融合篇 §4.3
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 生理过程
   - 检验指标
-status: 完整
-confidence: 0.8
 en: Maximum Velocity (Vmax)
 category:
   - 生理过程

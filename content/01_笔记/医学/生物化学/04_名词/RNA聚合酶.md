@@ -2,12 +2,9 @@
 title: RNA聚合酶
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 未分章
 textbook: 生物化学与分子生物学 第9版
 source: 教材精读（生物化学·第十六至二十四章）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-13
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 细胞与分子
   - 生理过程
-status: stub
-confidence: 0.8
 en: RNA polymerase
 category:
   - 细胞与分子
@@ -30,7 +25,6 @@ related:
   - 利福平
   - 转录因子
 aliases: []
-
 ---
 # RNA聚合酶
 

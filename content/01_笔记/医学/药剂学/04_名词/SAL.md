@@ -2,12 +2,9 @@
 title: SAL
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/药剂学/04_名词
 chapter: 未分章
 textbook: 药剂学 背诵版讲义
 source: T4 断链修复批 stub（AI 双链决策：无菌保证水平）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 药剂学
   - 检验指标
   - 生理过程
-status: stub
-confidence: 0.8
 en: Sterility Assurance Level
 category:
   - 检验指标
@@ -27,7 +22,6 @@ canonical: SAL
 sources:
   - T4 断链修复批 stub（AI 双链决策：无菌保证水平）
 related: []
-
 ---
 # SAL
 

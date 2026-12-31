@@ -2,20 +2,15 @@
 title: ATP生成方式
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 未分章
 textbook: 生物化学与分子生物学 第9版
 source: "[[氧化磷酸化]]"
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
   - 名词
   - 生物化学
   - 生理过程
-status: stub
-confidence: 0.8
 en: Modes of ATP Generation
 category:
   - 生理过程

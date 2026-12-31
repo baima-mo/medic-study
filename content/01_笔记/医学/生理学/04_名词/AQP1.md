@@ -2,20 +2,15 @@
 title: AQP1
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生理学/04_名词
 chapter: 8 第8章 第八章 尿的生成和排出
 textbook: 生理学 第10版
 source: 教材《生理学》第10版
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-23
 updated: 2026-12-23
 tags:
   - 名词
   - 生理学
   - 结构
-status: 完整
-confidence: 0.8
 en: Aquaporin-1
 category:
   - 结构

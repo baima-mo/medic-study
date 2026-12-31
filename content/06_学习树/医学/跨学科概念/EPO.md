@@ -15,7 +15,6 @@ en: erythropoietin
   因果:
     - "[[ALA合酶]]"
 状态: stub
-confidence: 中（据教材转写，未回原文逐字复核）
 created: 2026-12-13
 updated: 2026-12-13
 ---

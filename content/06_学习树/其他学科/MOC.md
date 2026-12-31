@@ -1,7 +1,6 @@
 ---
 type: moc
 domain: 其他学科
-status: skeleton
 created: 2026-12-20
 ---
 # 其他学科（空壳）

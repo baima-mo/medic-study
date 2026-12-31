@@ -2,20 +2,15 @@
 title: GMP
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/药剂学/04_名词
 chapter: 未分章
 textbook: 药剂学 背诵版讲义
 source: "[[药典]]"
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
   - 名词
   - 药剂学
   - 检验指标
-status: stub
-confidence: 0.8
 en: Good Manufacturing Practice (GMP)
 category:
   - 检验指标

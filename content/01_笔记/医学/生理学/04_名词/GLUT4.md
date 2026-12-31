@@ -2,12 +2,9 @@
 title: GLUT4
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生理学/04_名词
 chapter: 2 第2章 第二章 细胞的基本功能
 textbook: 生理学 第10版
 source: 教材《生理学》第10版
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-24
 updated: 2026-12-24
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生理学
   - 细胞与分子
   - 物质转运
-status: 完整
-confidence: 0.85
 en: glucose transporter type 4 (GLUT4)
 category:
   - 细胞与分子

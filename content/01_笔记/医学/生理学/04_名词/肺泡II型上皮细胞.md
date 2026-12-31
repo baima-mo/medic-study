@@ -2,20 +2,15 @@
 title: 肺泡II型上皮细胞
 type: 名词
 domain: 医学
-subject_path: 01_笔记/医学/生理学
 chapter: 5 第五章 呼吸
 textbook: 第10版
 source: 教材《第10版》 5 第五章 呼吸
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-29
 updated: 2026-12-29
 tags:
   - 名词
   - 生理学
   - 细胞与分子
-status: 完整
-confidence: 0.8
 en: type II alveolar epithelial cell (pneumocyte type II)
 category: 细胞与分子
 aliases: ["II型肺泡上皮细胞","II型肺泡细胞"]

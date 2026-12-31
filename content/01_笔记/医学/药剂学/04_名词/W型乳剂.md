@@ -2,12 +2,9 @@
 title: W/O型乳剂
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/药剂学/04_名词
 chapter: 01_笔记/医学/药剂学/03_章节总结/乳剂（第十章·二）学习整理.md
 textbook: 药剂学 背诵版讲义
 source: 课程笔记考点版（未回教材逐页核对）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 药剂学
   - 化学物质
   - 结构
-status: 完整
-confidence: 0.8
 en: Water-in-Oil Emulsion (W/O)
 category:
   - 化学物质

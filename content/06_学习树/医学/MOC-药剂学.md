@@ -2,20 +2,15 @@
 title: MOC · 药剂学
 type: MOC
 domain: 医学
-subject_path: 06_学习树/医学
 chapter: 未分章
 textbook: 药剂学 背诵版讲义
 source: 课程笔记高频词扫描＋课程笔记遗漏名词补建（2026-12-12/12-15 三批）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-12
 updated: 2026-12-31
 tags:
   - 名词
   - 药剂学
   - 结构
-status: 完整
-confidence: 0.8
 en: 未记录
 category:
   - 结构
@@ -24,7 +19,6 @@ sources:
   - 课程笔记
 related: []
 aliases: []
-
 ---
 
 # MOC · 药剂学

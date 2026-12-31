@@ -2,17 +2,12 @@
 title: "嵌合DNA分子"
 type: 名词概念
 domain: 医学
-subject_path: "01_笔记/医学/生物化学/04_名词"
 chapter: "24 第二十四章 基因工程"
 textbook: "生物化学与分子生物学 第9版"
 source: "教材《生物化学与分子生物学 第9版》 24 第二十四章 基因工程"
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-23
 updated: 2026-12-23
 tags: [名词, 生物化学, 结构]
-status: 完整
-confidence: 0.8
 en: chimeric DNA
 category: [结构]
 aliases: []

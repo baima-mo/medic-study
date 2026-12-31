@@ -3,7 +3,6 @@ title: 17 第十七章 RNA的生物合成（复习速览）
 type: 复习速览
 course: 生物化学
 full_note: "[[17 第十七章 RNA的生物合成（教材精读）]]"
-status: v2（补充与互联）
 updated: 2026-12-16
 ---
 

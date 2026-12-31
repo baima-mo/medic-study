@@ -2,12 +2,9 @@
 title: PRPP酰胺转移酶
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 9 第九章 核苷酸代谢（刘不言视频）
 textbook: 生物化学与分子生物学 第9版
 source: 课程笔记考点版（未回教材逐页核对）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 细胞与分子
   - 生理过程
-status: 完整
-confidence: 0.8
 en: PRPP amidotransferase (glutamine PRPP amidotransferase)
 category:
   - 细胞与分子

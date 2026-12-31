@@ -2,12 +2,9 @@
 title: HMG-CoA还原酶
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 7 第七章 脂质代谢（刘不言视频）
 textbook: 生物化学与分子生物学 第9版
 source: "[[7 第七章 脂质代谢（刘不言视频）]]（转引自章内原文，未回原书逐页确认）"
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-22
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 细胞与分子
   - 生理过程
-status: 完整
-confidence: 0.8
 en: 3-hydroxy-3-methylglutaryl-CoA reductase (HMG-CoA reductase)
 category:
   - 细胞与分子

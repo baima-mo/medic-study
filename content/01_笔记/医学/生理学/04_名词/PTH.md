@@ -2,12 +2,9 @@
 title: PTH
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生理学/04_名词
 chapter: 11 第十一章 内分泌
 textbook: 生理学 第10版
 source: 笔记《第十一章 内分泌》（2026-12-12 补课后版本，已回原文核对）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生理学
   - 生理过程
   - 细胞与分子
-status: 重定向（同物异名）
-confidence: 0.8
 en: Parathyroid Hormone (PTH)
 category:
   - 生理过程

@@ -2,12 +2,9 @@
 title: 最适pH
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 3 第三章 酶（教材精读）
 textbook: 生物化学与分子生物学 第9版
 source: 教材 p68；融合篇 §4.6
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 生理过程
   - 检验指标
-status: 完整
-confidence: 0.8
 en: Optimum pH
 category:
   - 生理过程
@@ -29,7 +24,6 @@ related:
   - 酶促反应动力学
   - 必需基团
 aliases: []
-
 ---
 # 最适pH
 

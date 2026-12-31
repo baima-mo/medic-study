@@ -2,20 +2,15 @@
 title: DDS
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/药剂学/04_名词
 chapter: 绪论（第一章）学习整理
 textbook: 药剂学 背诵版讲义
 source: 课程笔记考点版（背诵稿文本层，未回教材逐页核对）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
   - 名词
   - 药剂学
   - 药物
-status: 完整
-confidence: 0.8
 en: Drug Delivery System (DDS)
 category:
   - 药物
@@ -25,7 +20,6 @@ canonical: DDS
 sources:
   - 课程笔记
 related: []
-
 ---
 # DDS
 

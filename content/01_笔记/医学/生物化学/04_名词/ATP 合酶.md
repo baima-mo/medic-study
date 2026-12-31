@@ -2,12 +2,9 @@
 title: ATP 合酶
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 第六章 生物氧化
 textbook: 生物化学与分子生物学 第9版
 source: 教材 p145–146（实拍 p11–p12 OCR，图 6-16/6-17）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 细胞与分子
   - 结构
-status: 完整
-confidence: 0.8
 en: ATP synthase (F₀F₁-ATPase)
 category:
   - 细胞与分子

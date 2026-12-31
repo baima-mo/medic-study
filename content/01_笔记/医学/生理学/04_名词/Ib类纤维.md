@@ -2,20 +2,15 @@
 title: Ib类纤维
 type: 名词
 domain: 医学
-subject_path: 01_笔记/医学/生理学
 chapter: 10 第十章 神经系统的功能
 textbook: 第10版
 source: 教材《第10版》 10 第十章 神经系统的功能
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-29
 updated: 2026-12-29
 tags:
   - 名词
   - 生理学
   - 结构
-status: 完整
-confidence: 0.8
 en: group Ib afferent fiber
 category: 结构
 aliases: ["Ib纤维"]

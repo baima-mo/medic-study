@@ -2,12 +2,9 @@
 title: 小G蛋白
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生理学/04_名词
 chapter: 2 第二章 细胞的基本功能
 textbook: 生理学 第10版
 source: 教材《生理学 第10版》 2 第二章 细胞的基本功能
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-23
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生理学
   - 概念
   - 细胞与分子
-status: 完整
-confidence: 0.8
 en: small G protein
 category:
   - 细胞与分子

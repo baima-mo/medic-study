@@ -2,12 +2,9 @@
 title: ADH
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生理学/04_名词
 chapter: 8 第八章 尿的生成和排出
 textbook: 生理学 第10版
 source: 笔记《第八章 尿的生成和排出》（2026-12-12 补课后版本，已回原文核对）
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生理学
   - 化学物质
   - 生理过程
-status: 重定向（同物异名）
-confidence: 0.8
 en: Antidiuretic Hormone (ADH)
 category:
   - 化学物质

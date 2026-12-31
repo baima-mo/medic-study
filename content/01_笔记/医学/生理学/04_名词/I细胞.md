@@ -2,20 +2,15 @@
 title: I细胞
 type: 名词
 domain: 医学
-subject_path: 01_笔记/医学/生理学
 chapter: 6 第六章 消化和吸收
 textbook: 第10版
 source: 教材《第10版》 6 第六章 消化和吸收
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-29
 updated: 2026-12-29
 tags:
   - 名词
   - 生理学
   - 细胞与分子
-status: 完整
-confidence: 0.8
 en: I cell
 category: 细胞与分子
 aliases: []

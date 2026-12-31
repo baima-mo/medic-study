@@ -2,12 +2,9 @@
 title: RNA加工
 type: 名词概念
 domain: 医学
-subject_path: 01_笔记/医学/生物化学/04_名词
 chapter: 17 第十七章 RNA的生物合成（教材精读）
 textbook: 生物化学与分子生物学 第9版
 source: 教材 p373–p381（表：加工五类型）；第十六章、第二章对照
-model: deepseek-chat
-template_variant: 医学
 created: 2026-12-20
 updated: 2026-12-23
 tags:
@@ -15,8 +12,6 @@ tags:
   - 生物化学
   - 生理过程
   - 细胞与分子
-status: 完整
-confidence: 0.8
 en: RNA processing
 category:
   - 生理过程
