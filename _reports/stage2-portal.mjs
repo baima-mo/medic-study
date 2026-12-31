@@ -111,8 +111,8 @@ for (const [rel, terms] of agg) {
   if (had) rePatched++;
 }
 
-// —— 未匹配清单落盘 ——
-const unmatchedLines = [];
+// —— 全量明细落盘（每卡一行：学科/卡名/章值原文/归类）——
+const detail = [];
 for (const sub of ['生物化学', '生理学', '药剂学']) {
   const d = join(C, '01_笔记/医学', sub, '04_名词');
   for (const e of readdirSync(d, { withFileTypes: true })) {
@@ -120,21 +120,22 @@ for (const sub of ['生物化学', '生理学', '药剂学']) {
     const t = readFileSync(join(d, e.name), 'utf8');
     const fm = t.match(/^---\n([\s\S]*?)\n---/);
     const chRaw = fm ? (fm[1].match(/^chapter:\s*(.+)$/m) || [])[1] : null;
-    if (!chRaw || matchTarget(sub, norm(chRaw)) === null) {
-      if (chRaw && !/^(未分章|未记录|跨章总结)$/.test(norm(chRaw).title || chRaw)) {
-        unmatchedLines.push(sub + '\t' + e.name + '\t' + chRaw);
-      }
-    }
+    if (!fm) { detail.push([sub, e.name, '', '无frontmatter']); continue; }
+    if (!chRaw) { detail.push([sub, e.name, '', 'chapter缺省']); continue; }
+    const n = norm(chRaw);
+    if (!n.title || /^(未分章|未记录|跨章总结)$/.test(n.title)) { detail.push([sub, e.name, chRaw, '无章值(' + (n.title || '空') + ')']); continue; }
+    if (matchTarget(sub, n)) detail.push([sub, e.name, chRaw, '已挂章']); 
+    else detail.push([sub, e.name, chRaw, '章值无目标页']);
   }
 }
-writeFileSync('C:/Users/baima/Documents/study-wiki/_reports/stage2-unmatched.tsv', unmatchedLines.join('\n') + '\n');
+writeFileSync('C:/Users/baima/Documents/study-wiki/_reports/stage2-unmatched.tsv', detail.map(r => r.join('\t')).join('\n') + '\n');
+const byR = {};
+for (const r of detail) byR[r[3]] = (byR[r[3]] || 0) + 1;
+console.log('tsv_rows=' + detail.length + ' byReason=' + JSON.stringify(byR));
 writeFileSync('C:/Users/baima/Documents/study-wiki/_reports/stage2-portal-log.txt',
   'stat=' + JSON.stringify(stat) + '\npatched=' + patched + ' rePatched=' + rePatched +
-  '\naggTargets=' + agg.size + '\nAMBIG/notes:\n' + REP.join('\n') +
-  '\nunmatched_tsv_lines=' + unmatchedLines.length + '\n');
+  '\naggTargets=' + agg.size + '\ntsv_rows=' + detail.length + ' byReason=' + JSON.stringify(byR) +
+  '\nAMBIG/notes:\n' + REP.join('\n') + '\n');
 
 console.log('stat=' + JSON.stringify(stat));
 console.log('patched=' + patched + ' rePatched=' + rePatched + ' aggTargets=' + agg.size);
-console.log('unmatched(real chapter value, no target)=' + unmatchedLines.length);
-for (const l of REP) console.log('  ' + l);
-for (const l of unmatchedLines.slice(0, 15)) console.log('  UNM ' + l);

@@ -1,6 +1,6 @@
 stat={"cards":2328,"matched":2058,"skippedMeta":95,"unmatched":175}
 patched=39 rePatched=39
 aggTargets=39
+tsv_rows=2328 byReason={"已挂章":2058,"无章值(未分章)":126,"无章值(未记录)":1,"chapter缺省":95,"无章值(跨章总结)":48}
 AMBIG/notes:
 
-unmatched_tsv_lines=0
