@@ -299,3 +299,24 @@
     color: #8e24aa;
   }
 }
+
+// ── 件7 待建词条红链（a.internal.broken，ofm.ts 输出）──
+a.internal.broken {
+  color: #e53935;
+  opacity: 1;
+  border-bottom: 1px dashed #e53935;
+}
+
+:root[saved-theme="dark"] {
+  a.internal.broken {
+    color: #ef5350;
+    border-bottom-color: #ef5350;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  a.internal.broken {
+    color: #ef5350;
+    border-bottom-color: #ef5350;
+  }
+}
