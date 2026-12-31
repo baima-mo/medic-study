@@ -1,0 +1,59 @@
+@use "../../styles/base.scss" as *;
+
+.subject-navbox {
+  margin: 1.5em 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+  background: var(--light);
+  font-size: 0.85rem;
+  overflow: hidden;
+
+  & > summary {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+    border-left: 4px solid var(--gray);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.35rem 0.75rem;
+      border-top: 1px solid var(--lightgray);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      width: 8em;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--gray);
+    }
+  }
+
+  small {
+    color: var(--gray);
+    opacity: 0.85;
+  }
+
+  .navbox-empty {
+    padding: 0 0.75rem 0.5rem;
+    color: var(--gray);
+  }
+
+  // 学科配色：生理学=蓝 / 生物化学=绿 / 药剂学=橙
+  &.navbox-生理学 > summary {
+    border-left-color: #3b82f6;
+  }
+  &.navbox-生物化学 > summary {
+    border-left-color: #22c55e;
+  }
+  &.navbox-药剂学 > summary {
+    border-left-color: #f97316;
+  }
+}

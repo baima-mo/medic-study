@@ -2,13 +2,14 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import RecentNotes from "./quartz/components/RecentNotes"
 import WikiComments from "./quartz/components/WikiComments"
+import SubjectNavbox from "./quartz/components/SubjectNavbox"
 import type { SimpleSlug } from "./quartz/util/path"
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [WikiComments()],
+  afterBody: [SubjectNavbox(), WikiComments()],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/baima-mo/medic-study",
