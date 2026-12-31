@@ -320,3 +320,53 @@ a.internal.broken {
     border-bottom-color: #ef5350;
   }
 }
+
+// ── 件4 题卷防剧透折叠（details.spoiler）──
+details.spoiler {
+  margin: 1rem 0;
+  border: 1px dashed var(--gray);
+  border-radius: 4px;
+  background-color: rgba(128, 128, 128, 0.06);
+
+  summary {
+    padding: 0.5rem 0.75rem;
+    background-color: rgba(128, 128, 128, 0.15);
+    cursor: pointer;
+    user-select: none;
+    font-weight: 600;
+  }
+
+  &[open] summary {
+    border-bottom: 1px dashed var(--gray);
+  }
+}
+
+:root[saved-theme="dark"] {
+  details.spoiler {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.04);
+
+    summary {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    &[open] summary {
+      border-bottom-color: rgba(255, 255, 255, 0.25);
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  details.spoiler {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.04);
+
+    summary {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    &[open] summary {
+      border-bottom-color: rgba(255, 255, 255, 0.25);
+    }
+  }
+}
