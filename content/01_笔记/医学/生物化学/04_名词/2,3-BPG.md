@@ -19,6 +19,8 @@ category:
 aliases:
   - 2,3-二磷酸甘油酸
 canonical: 2,3-BPG
+exam_weight: 常考
+mastery: 掌握
 sources:
   - 教材
 related:

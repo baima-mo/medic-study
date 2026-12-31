@@ -356,6 +356,98 @@ details.spoiler {
   }
 }
 
+/* 件5：色块徽标配色（必考=红、常考=橙、低频=灰）与表格分组行 */
+.badge-必考 {
+  background-color: rgba(231, 76, 60, 0.18);
+  color: #c0392b;
+}
+
+.badge-常考 {
+  background-color: rgba(230, 126, 34, 0.18);
+  color: #d35400;
+}
+
+.badge-低频 {
+  background-color: rgba(127, 140, 141, 0.18);
+  color: #7f8c8d;
+}
+
+.badge-生疏 {
+  background-color: rgba(231, 76, 60, 0.18);
+  color: #c0392b;
+}
+
+.badge-模糊 {
+  background-color: rgba(230, 126, 34, 0.18);
+  color: #d35400;
+}
+
+.badge-掌握 {
+  background-color: rgba(46, 204, 113, 0.18);
+  color: #27ae60;
+}
+
+.table-group-row td {
+  background-color: rgba(149, 165, 166, 0.15);
+  font-weight: 700;
+}
+
+:root[saved-theme="dark"] {
+  .badge-必考,
+  .badge-生疏 {
+    background-color: rgba(231, 76, 60, 0.25);
+    color: #ff8a80;
+  }
+
+  .badge-常考,
+  .badge-模糊 {
+    background-color: rgba(230, 126, 34, 0.25);
+    color: #ffb74d;
+  }
+
+  .badge-低频 {
+    background-color: rgba(127, 140, 141, 0.25);
+    color: #b0bec5;
+  }
+
+  .badge-掌握 {
+    background-color: rgba(46, 204, 113, 0.25);
+    color: #69f0ae;
+  }
+
+  .table-group-row td {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge-必考,
+  .badge-生疏 {
+    background-color: rgba(231, 76, 60, 0.25);
+    color: #ff8a80;
+  }
+
+  .badge-常考,
+  .badge-模糊 {
+    background-color: rgba(230, 126, 34, 0.25);
+    color: #ffb74d;
+  }
+
+  .badge-低频 {
+    background-color: rgba(127, 140, 141, 0.25);
+    color: #b0bec5;
+  }
+
+  .badge-掌握 {
+    background-color: rgba(46, 204, 113, 0.25);
+    color: #69f0ae;
+  }
+
+  .table-group-row td {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   details.spoiler {
     border-color: rgba(255, 255, 255, 0.25);

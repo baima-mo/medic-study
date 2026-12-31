@@ -42,6 +42,18 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
         segments.push(<span>{displayedTime}</span>)
       }
 
+      // 色块徽标（件5）：exam_weight / mastery 渐进补标，缺省不渲染
+      const examWeight = fileData.frontmatter?.exam_weight
+      if (examWeight) {
+        segments.push(
+          <span class={`badge badge-${examWeight}`}>{examWeight}</span>,
+        )
+      }
+      const mastery = fileData.frontmatter?.mastery
+      if (mastery) {
+        segments.push(<span class={`badge badge-${mastery}`}>{mastery}</span>)
+      }
+
       return (
         <p show-comma={options.showComma} class={classNames(displayClass, "content-meta")}>
           {segments}
