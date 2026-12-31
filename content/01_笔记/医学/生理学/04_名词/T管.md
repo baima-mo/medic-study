@@ -15,12 +15,13 @@ tags:
   - 生理学
   - 结构
   - 生理过程
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Transverse tubule (T-tubule)
 category:
   - 结构
   - 生理过程
+redirect_target: "横管"
 aliases:
   - 横管
   - 横小管
@@ -31,7 +32,8 @@ related:
   - 2 第二章 细胞的基本功能（教材精读）
 ---
 # T管
-> [!info] 同物异名页：与 [[横管]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[横管]] 同指一物，规范词条在彼页（横管 的别名已在彼页 aliases 登记）。
 
 
 **English:** Transverse tubule (T-tubule)

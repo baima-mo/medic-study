@@ -15,12 +15,13 @@ tags:
   - 生理学
   - 生理过程
   - 检验指标
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Glomerular Filtration Rate (GFR)
 category:
   - 生理过程
   - 检验指标
+redirect_target: "肾小球滤过率"
 aliases:
   - 肾小球滤过率
 canonical: GFR
@@ -31,7 +32,8 @@ related:
   - 8 第八章 尿的生成和排出（教材精读）
 ---
 # GFR
-> [!info] 同物异名页：与 [[肾小球滤过率]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[肾小球滤过率]] 同指一物，规范词条在彼页（肾小球滤过率 的别名已在彼页 aliases 登记）。
 
 
 **English:** Glomerular Filtration Rate (GFR)

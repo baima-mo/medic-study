@@ -14,11 +14,12 @@ tags:
   - 名词
   - 生理学
   - 生理过程
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Excitatory Postsynaptic Potential (EPSP)
 category:
   - 生理过程
+redirect_target: "兴奋性突触后电位"
 aliases:
   - 兴奋性突触后电位
 canonical: EPSP
@@ -29,7 +30,8 @@ related:
   - 10 第十章 神经系统的功能（教材精读）
 ---
 # EPSP
-> [!info] 同物异名页：与 [[兴奋性突触后电位]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[兴奋性突触后电位]] 同指一物，规范词条在彼页（兴奋性突触后电位 的别名已在彼页 aliases 登记）。
 
 
 **English:** Excitatory Postsynaptic Potential (EPSP)

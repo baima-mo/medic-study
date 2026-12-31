@@ -1,0 +1,15 @@
+# 术语别名表（term_aliases.yaml）· 2026-12-20 归一版
+# 权威位置：学习树\term_aliases.yaml（合并并取代 99_系统\rules\ 与 99_系统\配置\ 两旧副本）
+# 用途：链接校验与检索归一。命中别名 → 链接到规范名词页
+# 格式：规范词: [别名1, 别名2, ...]
+# 维护：新别名先登记此表，再由 term_linker 批量补链；与名词页 frontmatter 的 aliases 字段保持一致
+
+心肌梗死: [MI, 心梗, myocardial infarction]
+三羧酸循环: [TCA循环, TCA, 柠檬酸循环, Krebs循环, 克雷布斯循环]
+氧化磷酸化: [氧化磷酸化作用, OXPHOS]
+糖酵解: [糖酵解途径, EMP途径, glycolysis]
+尿酸: [urate]
+谷胱甘肽: [GSH, 还原型谷胱甘肽]
+磷酸戊糖途径: [PPP, 戊糖磷酸途径]
+呼吸链: [电子传递链, ETC]
+EPO: [促红细胞生成素, erythropoietin]

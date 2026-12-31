@@ -15,12 +15,13 @@ tags:
   - 生理学
   - 结构
   - 细胞与分子
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Longitudinal tubule (L-tubule)
 category:
   - 结构
   - 细胞与分子
+redirect_target: "纵管"
 aliases:
   - 纵管
   - 纵行肌质网
@@ -31,7 +32,8 @@ related:
   - 2 第二章 细胞的基本功能（教材精读）
 ---
 # L管
-> [!info] 同物异名页：与 [[纵管]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[纵管]] 同指一物，规范词条在彼页（纵管 的别名已在彼页 aliases 登记）。
 
 
 **English:** Longitudinal tubule (L-tubule)

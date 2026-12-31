@@ -15,12 +15,13 @@ tags:
   - 生理学
   - 化学物质
   - 生理过程
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Antidiuretic Hormone (ADH)
 category:
   - 化学物质
   - 生理过程
+redirect_target: "抗利尿激素"
 aliases:
   - 抗利尿激素
   - 血管升压素
@@ -32,7 +33,8 @@ related:
   - 8 第八章 尿的生成和排出（教材精读）
 ---
 # ADH
-> [!info] 同物异名页：与 [[抗利尿激素]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[抗利尿激素]] 同指一物，规范词条在彼页（抗利尿激素 的别名已在彼页 aliases 登记）。
 
 
 **English:** Antidiuretic Hormone (ADH)

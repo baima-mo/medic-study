@@ -15,12 +15,13 @@ tags:
   - 生理学
   - 生理过程
   - 细胞与分子
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Parathyroid Hormone (PTH)
 category:
   - 生理过程
   - 细胞与分子
+redirect_target: "甲状旁腺激素"
 aliases:
   - 甲状旁腺激素
 canonical: PTH
@@ -31,7 +32,8 @@ related:
   - 11 第十一章 内分泌（教材精读）
 ---
 # PTH
-> [!info] 同物异名页：与 [[甲状旁腺激素]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[甲状旁腺激素]] 同指一物，规范词条在彼页（甲状旁腺激素 的别名已在彼页 aliases 登记）。
 
 
 **English:** Parathyroid Hormone (PTH)

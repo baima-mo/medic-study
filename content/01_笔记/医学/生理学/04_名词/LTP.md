@@ -15,12 +15,13 @@ tags:
   - 生理学
   - 生理过程
   - 细胞与分子
-status: 完整
+status: 重定向（同物异名）
 confidence: 0.8
 en: Long-Term Potentiation (LTP)
 category:
   - 生理过程
   - 细胞与分子
+redirect_target: "长时程增强"
 aliases:
   - 长时程增强
   - 长时程增强作用
@@ -32,7 +33,8 @@ related:
   - 10 第十章 神经系统的功能（教材精读）
 ---
 # LTP
-> [!info] 同物异名页：与 [[长时程增强]] 同指一物，完整内容见彼页。
+> [!info] 同物异名页
+> 本页与 [[长时程增强]] 同指一物，规范词条在彼页（长时程增强 的别名已在彼页 aliases 登记）。
 
 
 **English:** Long-Term Potentiation (LTP)
